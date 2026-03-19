@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Проверка документа</title>
+</head>
+<body>
+
+<!-- Уведомление -->
+<div id="alert" style="background:yellow;padding:10px;">
+    Введите PIN-код для доступа
+    <button onclick="document.getElementById('alert').style.display='none'">X</button>
+</div>
+
+<h2>Введите PIN</h2>
+
+<form action="/check" method="post">
+    <input type="hidden" name="guid" value="{{ guid }}">
+    
+    <input type="text" name="pin" maxlength="4" placeholder="PIN код">
+    
+    {% if attempts >= 4 %}
+        <p>Введите CAPTCHA: 1234</p>
+        <input type="text" name="captcha">
+    {% endif %}
+    
+    <button type="submit">Открыть</button>
+</form>
+
+</body>
+</html>
